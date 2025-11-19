@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc mừng 20/11 - Ngày Nhà giáo Việt Nam</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Crimson+Text:ital,wght@0,400;0,600;1,400;1,600&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="flowers">
+            <div class="flower"></div>
+            <div class="flower"></div>
+            <div class="flower"></div>
+            <div class="flower"></div>
+            <div class="flower"></div>
+        </div>
+        
+        <!-- Nhạc nền -->
+        <audio id="backgroundMusic" loop>
+            <source src="Convert_384debc49e112264f08cfa7a4b0958b2_1.mp3" type="audio/mpeg">
+        </audio>
+        
+        <!-- Màn hình chào -->
+        <div class="welcome-screen" id="welcomeScreen">
+            <div class="welcome-box">
+                <h2 class="welcome-title">💐 Gửi Thầy Ngô Nguyễn Quang Trường 💐</h2>
+                <button class="love-button" id="loveButton">
+                    <span>❤️ Đón nhận yêu thương ❤️</span>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Màn hình lá thư -->
+        <div class="letter-screen" id="letterScreen" style="display: none;">
+            <div class="envelope" id="envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <div class="letter-icon">✉️</div>
+                    <p class="letter-text">Nhấn vào để mở thư</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Nội dung chính -->
+        <div class="content" id="mainContent" style="display: none;">
+            <div class="writing-container">
+                <h1 class="title" id="writingText"></h1>
+            </div>
+            
+            <div class="message" id="messageContent" style="display: none;">
+                <p>Kính gửi Thầy Chủ Nhiệm Ngô Nguyễn Quang Trường,</p>
+                <p>Nhân dịp kỷ niệm 43 năm Ngày Nhà giáo Việt Nam 20/11, chúng em xin gửi đến Thầy lời chúc thân ái và chân thành nhất.</p>
+                <p>Thầy như ngọn đèn soi đường, dẫn lối chúng em vượt qua những khó khăn, thử thách trên con đường chinh phục tri thức. Những bài giảng tâm huyết của Thầy không chỉ truyền đạt kiến thức mà còn là nguồn cảm hứng, động lực để chúng em không ngừng phấn đấu.</p>
+                <p>Chúng em xin chúc Thầy luôn dồi dào sức khỏe, tràn đầy năng lượng, hạnh phúc bên gia đình và gặt hái nhiều thành công trên con đường sự nghiệp cao quý.</p>
+                <p>Xin cảm ơn Thầy vì tất cả!</p>
+                <p class="signature">Tập thể lớp 12A5 ❤️</p>
+            </div>
+            
+            <div class="heart" id="heartIcon" style="display: none;">
+                <button class="heart-button" id="heartButton">
+                    ❤️
+                    <p class="heart-text">Nhấn để xem kỷ niệm</p>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Màn hình hiển thị ảnh -->
+        <div class="photo-gallery" id="photoGallery" style="display: none;">
+            <div class="gallery-container">
+                <div class="photo-slide active">
+                    <img src="gen-h-z7240213765045_1f13bc5ab420e8d2345746eaae0e663e.jpg" alt="Kỷ niệm 1">
+                </div>
+                <div class="photo-slide">
+                    <img src="gen-h-z7240213765473_3a658180300529a4de30bea7b82e220f.jpg" alt="Kỷ niệm 2">
+                </div>
+                <div class="photo-slide">
+                    <img src="gen-h-z7240275860198_34a08341f002a4cedfc6426eb1295bbc.jpg" alt="Kỷ niệm 3">
+                </div>
+                <div class="photo-slide">
+                    <img src="gen-n-z7240275756599_0801e4f419c941645267ae31eeca1224.jpg" alt="Kỷ niệm 4">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Form lời nhắn của Thầy -->
+        <div class="message-form-screen" id="messageFormScreen" style="display: none;">
+            <div class="message-form-box">
+                <h2 class="form-title">💌 Lời Nhắn Của Thầy 💌</h2>
+                <p class="form-subtitle">Thầy có lời nhắn gì muốn gửi đến các em không?</p>
+                <textarea id="teacherMessage" class="message-textarea" placeholder="Nhập lời nhắn của Thầy tại đây..."></textarea>
+                <div class="form-buttons">
+                    <button class="submit-button" id="submitButton">Gửi Lời Nhắn</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Màn hình cảm ơn -->
+        <div class="thank-you-screen" id="thankYouScreen" style="display: none;">
+            <div class="thank-you-box">
+                <h2 class="thank-you-title">❤️ Cảm Ơn Thầy ❤️</h2>
+                <p class="thank-you-text">Lời nhắn của Thầy đã được ghi nhận!</p>
+                <div class="teacher-message-display" id="teacherMessageDisplay"></div>
+                <button class="close-thank-you-button" id="closeThankYouButton">Đóng</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
